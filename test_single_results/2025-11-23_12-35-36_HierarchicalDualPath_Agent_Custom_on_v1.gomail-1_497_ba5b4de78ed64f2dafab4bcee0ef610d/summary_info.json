@@ -1,0 +1,63 @@
+{
+    "task_name": "v1.gomail-1",
+    "agent_type": "HierarchicalDualPath_Agent_Custom",
+    "model_name": "claude-opus-4-1-20250805",
+    "max_steps": 15,
+    "leaderboard": false,
+    "cache_key": "v1.gomail-1_HierarchicalDualPath_Agent_Custom_claude-opus-4-1-20250805_15",
+    "experiment_status": "completed",
+    "run_uuid": "f8d1f9f1-f78a-4061-a177-f5ff16293f88",
+    "n_steps": 2,
+    "cum_reward": 0.0,
+    "cum_raw_reward": 0,
+    "err_msg": null,
+    "stack_trace": null,
+    "completed": true,
+    "success": false,
+    "error": false,
+    "score": 0.0,
+    "task_id": "v1.gomail-1_497",
+    "agent_response": "",
+    "finish_state": {
+        "env_state": {
+            "config": {
+                "email_account": "fede.lopez@gmail.com",
+                "hide_aria_labels": true,
+                "latency": 0,
+                "splash_screen_delay": 6000,
+                "run_id": "0",
+                "task_id": "v1.gomail-1",
+                "removePopup": false
+            },
+            "differences": {
+                "emails": {
+                    "added": [],
+                    "deleted": [],
+                    "updated": []
+                }
+            }
+        },
+        "local_reward": 0.0
+    },
+    "eval_results": [],
+    "env_setup_error": null,
+    "stats.cum_steps": 3,
+    "stats.cum_n_token_goal": 18,
+    "stats.max_n_token_goal": 9,
+    "stats.cum_n_token_task_id": 8,
+    "stats.max_n_token_task_id": 4,
+    "stats.cum_n_token_url": 22,
+    "stats.max_n_token_url": 11,
+    "stats.cum_n_token_focused_element_bid": 2,
+    "stats.max_n_token_focused_element_bid": 1,
+    "stats.cum_n_token_last_action": 4,
+    "stats.max_n_token_last_action": 4,
+    "stats.cum_n_token_last_action_error": 201,
+    "stats.max_n_token_last_action_error": 201,
+    "stats.cum_step_elapsed": 6.044150114059448,
+    "stats.max_step_elapsed": 4.402865171432495,
+    "stats.cum_agent_elapsed": 6.664837598800659,
+    "stats.max_agent_elapsed": 5.024374961853027,
+    "terminated": true,
+    "truncated": false
+}

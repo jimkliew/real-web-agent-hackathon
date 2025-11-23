@@ -1,0 +1,21 @@
+{
+    "env_state": {
+        "config": {
+            "email_account": "fede.lopez@gmail.com",
+            "hide_aria_labels": true,
+            "latency": 0,
+            "splash_screen_delay": 6000,
+            "run_id": "0",
+            "task_id": "v1.gomail-1",
+            "removePopup": false
+        },
+        "differences": {
+            "emails": {
+                "added": [],
+                "deleted": [],
+                "updated": []
+            }
+        }
+    },
+    "local_reward": 0.0
+}

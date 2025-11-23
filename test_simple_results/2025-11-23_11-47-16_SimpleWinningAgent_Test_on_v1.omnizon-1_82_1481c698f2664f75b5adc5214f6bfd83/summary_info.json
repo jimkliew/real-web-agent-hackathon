@@ -1,0 +1,57 @@
+{
+    "task_name": "v1.omnizon-1",
+    "agent_type": "SimpleWinningAgent_Test",
+    "model_name": "claude-opus-4-1-20250805",
+    "max_steps": 15,
+    "leaderboard": false,
+    "cache_key": "v1.omnizon-1_SimpleWinningAgent_Test_claude-opus-4-1-20250805_15",
+    "experiment_status": "completed",
+    "run_uuid": "f8a8949a-62d4-422a-baee-985518cb649c",
+    "n_steps": 4,
+    "cum_reward": 0.0,
+    "cum_raw_reward": 0,
+    "err_msg": null,
+    "stack_trace": null,
+    "completed": true,
+    "success": false,
+    "error": false,
+    "score": 0.0,
+    "task_id": "v1.omnizon-1_82",
+    "agent_response": "",
+    "finish_state": {
+        "env_state": {
+            "orderDetailsDiff": {
+                "added": {},
+                "deleted": {},
+                "updated": {}
+            },
+            "cartDetailsDiff": {
+                "added": {},
+                "deleted": {},
+                "updated": {}
+            }
+        },
+        "local_reward": 0.0
+    },
+    "eval_results": [],
+    "env_setup_error": null,
+    "stats.cum_steps": 5,
+    "stats.cum_n_token_goal": 76,
+    "stats.max_n_token_goal": 19,
+    "stats.cum_n_token_task_id": 20,
+    "stats.max_n_token_task_id": 5,
+    "stats.cum_n_token_url": 48,
+    "stats.max_n_token_url": 12,
+    "stats.cum_n_token_focused_element_bid": 4,
+    "stats.max_n_token_focused_element_bid": 1,
+    "stats.cum_n_token_last_action": 14,
+    "stats.max_n_token_last_action": 8,
+    "stats.cum_n_token_last_action_error": 442,
+    "stats.max_n_token_last_action_error": 228,
+    "stats.cum_step_elapsed": 9.001250743865967,
+    "stats.max_step_elapsed": 3.963275909423828,
+    "stats.cum_agent_elapsed": 9.063216924667358,
+    "stats.max_agent_elapsed": 2.7805309295654297,
+    "terminated": true,
+    "truncated": false
+}

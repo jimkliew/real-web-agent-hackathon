@@ -1,0 +1,22 @@
+# Environment
+.env
+*.pyc
+__pycache__/
+.DS_Store
+
+# Results and logs
+phase1_results*/
+test_hierarchical_results/
+leaderboard_results/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+*.egg-info/
+dist/
+build/
