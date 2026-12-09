@@ -5,6 +5,7 @@ All hardcoded values should be moved here for easy configuration
 
 import os
 from datetime import datetime
+
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -224,7 +225,7 @@ class Config:
             errors.append(f"MAX_STEPS={Config.MAX_STEPS} is out of reasonable range (1-100)")
 
         if errors:
-            raise ValueError(f"Configuration errors:\n" + "\n".join(f"  - {e}" for e in errors))
+            raise ValueError("Configuration errors:\n" + "\n".join(f"  - {e}" for e in errors))
 
         return True
 

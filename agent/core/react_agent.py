@@ -3,11 +3,12 @@ ReAct Agent - Reasoning + Acting
 Core agent that uses Claude to reason about tasks and execute actions
 """
 
-from typing import Dict, List, Any, Optional
-import os
-from anthropic import Anthropic
 import json
 import logging
+import os
+from typing import Any
+
+from anthropic import Anthropic
 
 from config import Config
 
@@ -42,10 +43,10 @@ class ReActAgent:
     def plan_next_action(
         self,
         goal: str,
-        current_state: Dict[str, Any],
-        action_history: List[Dict],
-        available_elements: List[Dict]
-    ) -> Dict[str, Any]:
+        current_state: dict[str, Any],
+        action_history: list[dict],
+        available_elements: list[dict]
+    ) -> dict[str, Any]:
         """
         Use LLM to decide next action based on current state
 
@@ -102,7 +103,7 @@ class ReActAgent:
                 # Return None to skip this action and try again on next step
                 # This prevents scroll loop detection
                 return {
-                    'thought': f'Rate limit encountered, waited 5s, will retry on next step',
+                    'thought': 'Rate limit encountered, waited 5s, will retry on next step',
                     'action': {'type': 'noop'},  # Custom noop action - will be ignored by action executor
                     'confidence': 0.3,
                     'reasoning': 'Rate limit hit, waiting for rate limit window to expire'
@@ -282,9 +283,9 @@ Your goal: Complete each task accurately and efficiently, leveraging your unders
     def _build_user_prompt(
         self,
         goal: str,
-        current_state: Dict[str, Any],
-        action_history: List[Dict],
-        available_elements: List[Dict]
+        current_state: dict[str, Any],
+        action_history: list[dict],
+        available_elements: list[dict]
     ) -> str:
         """Build user prompt with current context"""
 
@@ -372,9 +373,9 @@ Your goal: Complete each task accurately and efficiently, leveraging your unders
     def verify_completion(
         self,
         goal: str,
-        current_state: Dict[str, Any],
-        action_history: List[Dict]
-    ) -> Dict[str, Any]:
+        current_state: dict[str, Any],
+        action_history: list[dict]
+    ) -> dict[str, Any]:
         """
         Verify if the task goal has been accomplished
 
@@ -426,5 +427,5 @@ Respond with JSON:
             return {
                 'completed': False,
                 'confidence': 0.0,
-                'reasoning': f'Error: {str(e)}'
+                'reasoning': f'Error: {e!s}'
             }

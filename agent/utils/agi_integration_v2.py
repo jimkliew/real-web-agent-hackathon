@@ -3,19 +3,18 @@ AGI SDK Integration V2 - Production Quality
 Uses robust element extraction and action mapping for 100% reliability
 """
 
+import dataclasses
 import logging
 import time
-import dataclasses
-from typing import Optional, Dict, List, Tuple
 
-from agisdk.REAL.browsergym.experiments import Agent, AbstractAgentArgs
-from agisdk.REAL.browsergym.utils.obs import flatten_axtree_to_str
 from agisdk.REAL.browsergym.core.action.highlevel import HighLevelActionSet
+from agisdk.REAL.browsergym.experiments import AbstractAgentArgs, Agent
+from agisdk.REAL.browsergym.utils.obs import flatten_axtree_to_str
 
-from config import Config
+from agent.core.react_agent import ReActAgent
 from agent.perception.playwright_accessibility import extract_interactive_elements
 from agent.utils.action_mapper import ActionMapper
-from agent.core.react_agent import ReActAgent
+from config import Config
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +24,7 @@ class CustomAgentArgs(AbstractAgentArgs):
     """Configuration for our custom agent"""
     agent_name: str = None
     model_name: str = None
-    anthropic_api_key: Optional[str] = None
+    anthropic_api_key: str | None = None
 
     def __post_init__(self):
         """Set defaults from Config if not provided"""
@@ -57,7 +56,7 @@ class CustomAgentV2(Agent):
     def __init__(
         self,
         model_name: str = None,
-        anthropic_api_key: Optional[str] = None
+        anthropic_api_key: str | None = None
     ):
         super().__init__()
         self.model_name = model_name or Config.MODEL_NAME
@@ -76,8 +75,8 @@ class CustomAgentV2(Agent):
 
         # NEW: Hierarchical planning and dual-path execution
         if Config.ENABLE_HIERARCHICAL:
-            from agent.core.hierarchical_planner import HierarchicalPlanner
             from agent.core.dual_path_executor import DualPathExecutor
+            from agent.core.hierarchical_planner import HierarchicalPlanner
             from agent.perception.dialog_detector import DialogDetector
 
             self.hierarchical_planner = HierarchicalPlanner(self.react_agent)
@@ -95,14 +94,14 @@ class CustomAgentV2(Agent):
         self.task_manager = TaskHandlerManager()
 
         # State tracking
-        self.action_history: List[Dict] = []
+        self.action_history: list[dict] = []
         self.step_count: int = 0
         self.session_start_time: float = time.time()
-        self.last_observation: Optional[Dict] = None
+        self.last_observation: dict | None = None
         self.goal: str = ""
 
         # Stuck detection
-        self.last_action_signature: Optional[str] = None
+        self.last_action_signature: str | None = None
         self.repeated_action_count: int = 0
 
         # Splash screen detection
@@ -117,7 +116,7 @@ class CustomAgentV2(Agent):
         logger.info(f"Initialized CustomAgentV2 with model: {self.model_name}")
         logger.info(f"Architecture: {'Hierarchical Dual-Path' if Config.ENABLE_HIERARCHICAL else 'Task Handlers'}")
 
-    def obs_preprocessor(self, obs: Dict) -> Dict:
+    def obs_preprocessor(self, obs: dict) -> dict:
         """
         Preprocess observation from browsergym
 
@@ -155,7 +154,7 @@ class CustomAgentV2(Agent):
 
                     # Debug: Log sample elements to understand what's available
                     if len(elements) >= 10:
-                        logger.info(f"📋 First 30 elements (sorted by importance):")
+                        logger.info("📋 First 30 elements (sorted by importance):")
                         for i, elem in enumerate(elements[:30]):
                             elem_id = elem.get('id', '?')
                             elem_role = elem.get('role', '?')
@@ -194,7 +193,7 @@ class CustomAgentV2(Agent):
             # Return original obs on error
             return obs
 
-    def get_action(self, obs: Dict) -> Tuple[str, Dict]:
+    def get_action(self, obs: dict) -> tuple[str, dict]:
         """
         Get next action from agent
 
@@ -367,7 +366,6 @@ class CustomAgentV2(Agent):
                     except Exception as e:
                         logger.error(f"❌ Task decomposition failed: {e}", exc_info=True)
                         # Fall back to non-hierarchical approach
-                        pass
 
                 # Step 2: Get next incomplete subtask
                 current_subtask = self.hierarchical_planner.get_next_subtask()
@@ -617,7 +615,7 @@ class CustomAgentV2(Agent):
                 reward = self.last_observation.get('reward', 0)
 
                 logger.info(f"\n{'='*50}")
-                logger.info(f"SESSION COMPLETE")
+                logger.info("SESSION COMPLETE")
                 logger.info(f"{'='*50}")
                 logger.info(f"Success: {success}")
                 logger.info(f"Reward: {reward}")

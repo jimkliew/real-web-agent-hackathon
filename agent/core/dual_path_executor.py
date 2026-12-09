@@ -7,7 +7,6 @@ Manager agent resolves disagreements and makes final decisions
 import asyncio
 import json
 import logging
-from typing import Dict, List, Tuple, Optional
 from dataclasses import dataclass
 from enum import Enum
 
@@ -28,16 +27,16 @@ class AgentProposal:
     """Proposal from an agent"""
     agent_id: str
     strategy: StrategyType
-    action: Dict
+    action: dict
     reasoning: str
     confidence: float
-    alternative_actions: List[Dict] = None
+    alternative_actions: list[dict] = None
 
 
 @dataclass
 class ManagerDecision:
     """Final decision from manager agent"""
-    chosen_action: Dict
+    chosen_action: dict
     reasoning: str
     confidence: float
     agents_agreed: bool
@@ -64,17 +63,17 @@ class DualPathExecutor:
             llm_client: LLM client for both agents and manager
         """
         self.llm = llm_client
-        self.agent_a_history: List[Dict] = []
-        self.agent_b_history: List[Dict] = []
-        self.discussion_history: List[Dict] = []
+        self.agent_a_history: list[dict] = []
+        self.agent_b_history: list[dict] = []
+        self.discussion_history: list[dict] = []
 
     async def execute_subtask(
         self,
         subtask: str,
         goal: str,
-        page_state: Dict,
-        elements: List[Dict]
-    ) -> Tuple[Dict, ManagerDecision]:
+        page_state: dict,
+        elements: list[dict]
+    ) -> tuple[dict, ManagerDecision]:
         """
         Execute subtask using dual-path collaborative approach
 
@@ -102,12 +101,12 @@ class DualPathExecutor:
         proposal_a, proposal_b = proposals
 
         # Log proposals
-        logger.info(f"\n🤖 Agent A (Vision-First):")
+        logger.info("\n🤖 Agent A (Vision-First):")
         logger.info(f"  Action: {proposal_a.action.get('type', 'unknown')}")
         logger.info(f"  Reasoning: {proposal_a.reasoning[:100]}...")
         logger.info(f"  Confidence: {proposal_a.confidence:.2f}")
 
-        logger.info(f"\n🤖 Agent B (Search-First):")
+        logger.info("\n🤖 Agent B (Search-First):")
         logger.info(f"  Action: {proposal_b.action.get('type', 'unknown')}")
         logger.info(f"  Reasoning: {proposal_b.reasoning[:100]}...")
         logger.info(f"  Confidence: {proposal_b.confidence:.2f}")
@@ -165,8 +164,8 @@ class DualPathExecutor:
         self,
         subtask: str,
         goal: str,
-        page_state: Dict,
-        elements: List[Dict]
+        page_state: dict,
+        elements: list[dict]
     ) -> AgentProposal:
         """Agent A: Vision-First Strategy"""
 
@@ -237,8 +236,8 @@ Respond with JSON:
         self,
         subtask: str,
         goal: str,
-        page_state: Dict,
-        elements: List[Dict]
+        page_state: dict,
+        elements: list[dict]
     ) -> AgentProposal:
         """Agent B: Search-First Strategy"""
 
@@ -337,9 +336,9 @@ Respond with JSON:
         proposal_b: AgentProposal,
         subtask: str,
         goal: str,
-        page_state: Dict,
-        elements: List[Dict]
-    ) -> Tuple[AgentProposal, int]:
+        page_state: dict,
+        elements: list[dict]
+    ) -> tuple[AgentProposal, int]:
         """
         Facilitate discussion between agents (max 2 rounds)
         Each agent can refine their proposal based on the other's reasoning
@@ -394,7 +393,7 @@ Consider: {subtask}
         final_proposal: AgentProposal,
         subtask: str,
         goal: str,
-        page_state: Dict,
+        page_state: dict,
         discussion_rounds: int
     ) -> ManagerDecision:
         """Manager makes final decision after discussion"""
@@ -459,7 +458,7 @@ Respond with JSON:
                 discussion_rounds=discussion_rounds
             )
 
-    def _parse_agent_response(self, response: Dict, elements: List[Dict]) -> Tuple[Dict, str, float]:
+    def _parse_agent_response(self, response: dict, elements: list[dict]) -> tuple[dict, str, float]:
         """Parse agent response into action, reasoning, confidence"""
 
         # Extract action from response
@@ -480,7 +479,7 @@ Respond with JSON:
 
         return action, reasoning, confidence
 
-    def _fallback_proposal(self, agent_id: str, strategy: StrategyType, elements: List[Dict]) -> AgentProposal:
+    def _fallback_proposal(self, agent_id: str, strategy: StrategyType, elements: list[dict]) -> AgentProposal:
         """Fallback proposal if agent fails"""
 
         # Simple fallback: click first visible button

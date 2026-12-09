@@ -3,15 +3,15 @@ AGI SDK Integration
 Implements Agent interface for AGI benchmarking
 """
 
+import dataclasses
 import logging
 import time
-import dataclasses
-from typing import Optional
 
-from agisdk.REAL.browsergym.experiments import Agent, AbstractAgentArgs
+from agisdk.REAL.browsergym.experiments import AbstractAgentArgs, Agent
 from agisdk.REAL.browsergym.utils.obs import flatten_axtree_to_str
-from agent.perception.accessibility_tree import AccessibilityTreeParser
+
 from agent.core.react_agent import ReActAgent
+from agent.perception.accessibility_tree import AccessibilityTreeParser
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +21,7 @@ class CustomAgentArgs(AbstractAgentArgs):
     """Configuration for our custom agent"""
     agent_name: str = "CustomReActAgent"
     model_name: str = "gpt-4o-mini"
-    openai_api_key: Optional[str] = None
+    openai_api_key: str | None = None
 
     def make_agent(self) -> Agent:
         """Create and return agent instance"""
@@ -40,7 +40,7 @@ class CustomAgent(Agent):
     def __init__(
         self,
         model_name: str = "gpt-4o-mini",
-        openai_api_key: Optional[str] = None
+        openai_api_key: str | None = None
     ):
         super().__init__()
         self.model_name = model_name

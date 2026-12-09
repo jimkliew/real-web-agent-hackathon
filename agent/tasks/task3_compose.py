@@ -3,7 +3,7 @@ Task 3 Handler: Compose Email
 Robust implementation for composing emails with proper element detection
 """
 import logging
-from typing import Dict, List, Optional
+
 from .base_handler import BaseTaskHandler
 
 logger = logging.getLogger(__name__)
@@ -29,7 +29,7 @@ class ComposeEmailHandler(BaseTaskHandler):
         goal_lower = goal.lower()
         return ('compose' in goal_lower or 'new email' in goal_lower) and 'subject' in goal_lower
 
-    def execute(self, goal: str, elements: List[Dict], current_state: Dict) -> Optional[Dict]:
+    def execute(self, goal: str, elements: list[dict], current_state: dict) -> dict | None:
         """Execute compose email workflow"""
 
         # Parse goal to extract recipient, subject, body
@@ -81,7 +81,7 @@ class ComposeEmailHandler(BaseTaskHandler):
 
         self.log_action("PARSED", f"To={self.recipient}, Subj={self.subject}, Body={self.body[:30]}...")
 
-    def _find_and_click_compose(self, elements: List[Dict]) -> Optional[Dict]:
+    def _find_and_click_compose(self, elements: list[dict]) -> dict | None:
         """Find and click the compose button"""
 
         # Strategy 1: Look for labeled compose button
@@ -149,7 +149,7 @@ class ComposeEmailHandler(BaseTaskHandler):
         self.log_action("NOT_FOUND", f"Compose button not found (attempt {self.scroll_attempts}/{self.max_scroll_attempts})")
         return {'type': 'scroll', 'direction': 'up', 'amount': 300}
 
-    def _fill_recipient_field(self, elements: List[Dict]) -> Optional[Dict]:
+    def _fill_recipient_field(self, elements: list[dict]) -> dict | None:
         """Fill the To/Recipient field"""
 
         # Look for "To" field
@@ -177,7 +177,7 @@ class ComposeEmailHandler(BaseTaskHandler):
             self.state = 'find_compose'  # Go back
             return None
 
-    def _fill_subject_field(self, elements: List[Dict]) -> Optional[Dict]:
+    def _fill_subject_field(self, elements: list[dict]) -> dict | None:
         """Fill the Subject field"""
 
         subject_field = self.find_input_field(elements, 'Subject')
@@ -193,7 +193,7 @@ class ComposeEmailHandler(BaseTaskHandler):
         self.log_action("NOT_FOUND", "Subject field not found")
         return None
 
-    def _fill_body_field(self, elements: List[Dict]) -> Optional[Dict]:
+    def _fill_body_field(self, elements: list[dict]) -> dict | None:
         """Fill the email body field"""
 
         # Look for body/message field (typically textarea or contenteditable)
@@ -201,7 +201,7 @@ class ComposeEmailHandler(BaseTaskHandler):
             if elem.get('role') in ['textbox', 'textarea']:
                 name = elem.get('name', '').lower()
                 if any(word in name for word in ['body', 'message', 'compose', 'email body']):
-                    self.log_action("FILLING", f"Body field with message")
+                    self.log_action("FILLING", "Body field with message")
                     self.state = 'send'  # Move to next state
                     return {
                         'type': 'fill',
@@ -223,7 +223,7 @@ class ComposeEmailHandler(BaseTaskHandler):
         self.log_action("NOT_FOUND", "Body field not found")
         return None
 
-    def _click_send_button(self, elements: List[Dict]) -> Optional[Dict]:
+    def _click_send_button(self, elements: list[dict]) -> dict | None:
         """Click the Send button"""
 
         send_btn = self.find_button(elements, 'Send')

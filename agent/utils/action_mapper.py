@@ -3,7 +3,6 @@ Action Mapper - Converts agent actions to browsergym format
 Maps internal action representations to browsergym action strings
 """
 
-from typing import Dict, List, Optional
 import logging
 import re
 
@@ -29,9 +28,9 @@ class ActionMapper:
 
     def __init__(self):
         """Initialize action mapper"""
-        self.element_cache: Dict[str, Dict] = {}
+        self.element_cache: dict[str, dict] = {}
 
-    def update_element_cache(self, elements: List[Dict]) -> None:
+    def update_element_cache(self, elements: list[dict]) -> None:
         """
         Update cache of available elements
 
@@ -41,7 +40,7 @@ class ActionMapper:
         self.element_cache = {elem['id']: elem for elem in elements}
         logger.debug(f"Updated element cache with {len(self.element_cache)} elements")
 
-    def map_to_browsergym(self, action: Dict) -> str:
+    def map_to_browsergym(self, action: dict) -> str:
         """
         Convert agent action to browsergym action string
 
@@ -88,7 +87,7 @@ class ActionMapper:
             logger.error(f"Error mapping action {action_type}: {e}", exc_info=True)
             return 'noop()'
 
-    def _map_click(self, action: Dict) -> str:
+    def _map_click(self, action: dict) -> str:
         """
         Map click action
 
@@ -120,7 +119,7 @@ class ActionMapper:
         # BrowserGym's click() expects the BID directly
         return f'click("{bid}")'
 
-    def _map_fill(self, action: Dict) -> str:
+    def _map_fill(self, action: dict) -> str:
         """
         Map fill/type action
 
@@ -159,7 +158,7 @@ class ActionMapper:
         # BrowserGym's fill() expects the BID directly
         return f'fill("{bid}", "{safe_text}")'
 
-    def _map_scroll(self, action: Dict) -> str:
+    def _map_scroll(self, action: dict) -> str:
         """
         Map scroll action
 
@@ -182,7 +181,7 @@ class ActionMapper:
 
         return f'scroll({delta_x}, {delta_y})'
 
-    def _map_keyboard(self, action: Dict) -> str:
+    def _map_keyboard(self, action: dict) -> str:
         """
         Map keyboard action (press key)
 
@@ -217,7 +216,7 @@ class ActionMapper:
         # BrowserGym's keyboard action format
         return f'press("{key_normalized}")'
 
-    def _map_send_msg(self, action: Dict) -> str:
+    def _map_send_msg(self, action: dict) -> str:
         """
         Map send_msg_to_user action
 
@@ -261,7 +260,7 @@ class ActionMapper:
 
         return text
 
-    def get_element_by_text(self, text: str, role: Optional[str] = None) -> Optional[Dict]:
+    def get_element_by_text(self, text: str, role: str | None = None) -> dict | None:
         """
         Find an element by its text content
 
@@ -289,7 +288,7 @@ class ActionMapper:
 
         return None
 
-    def get_elements_by_role(self, role: str) -> List[Dict]:
+    def get_elements_by_role(self, role: str) -> list[dict]:
         """
         Get all elements of a specific role
 

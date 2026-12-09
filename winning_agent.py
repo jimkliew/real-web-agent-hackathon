@@ -4,12 +4,12 @@ WINNING WEB AGENT FOR REAL BENCHMARK
 Uses Accessibility Tree + Set-of-Marks + Claude Opus 4.1
 """
 
-import os
 import json
+import os
 import time
-from typing import Dict, List, Optional, Tuple
-from playwright.sync_api import sync_playwright, Page, Browser
+
 from anthropic import Anthropic
+from playwright.sync_api import Page, sync_playwright
 
 # ============================================================================
 # CONFIGURATION
@@ -33,7 +33,7 @@ HISTORY_SIZE = 5
 # ACCESSIBILITY TREE PARSING (THE SECRET SAUCE)
 # ============================================================================
 
-def get_accessibility_tree(page: Page) -> List[Dict]:
+def get_accessibility_tree(page: Page) -> list[dict]:
     """
     Extract simplified accessibility tree with only interactive elements.
     Falls back to DOM parsing if accessibility tree is empty.
@@ -119,7 +119,7 @@ def get_accessibility_tree(page: Page) -> List[Dict]:
         return get_elements_from_dom(page)
 
 
-def get_elements_from_dom(page: Page) -> List[Dict]:
+def get_elements_from_dom(page: Page) -> list[dict]:
     """
     Fallback: Extract interactive elements directly from DOM.
     IMPROVED: Better filtering, adds bid attribute for reliable clicking
@@ -192,7 +192,7 @@ def get_elements_from_dom(page: Page) -> List[Dict]:
         return []
 
 
-def format_elements_for_llm(elements: List[Dict]) -> str:
+def format_elements_for_llm(elements: list[dict]) -> str:
     """
     Format element list as clean text for LLM.
 
@@ -217,7 +217,7 @@ def format_elements_for_llm(elements: List[Dict]) -> str:
     return '\n'.join(lines)
 
 
-def inject_element_labels(page: Page, elements: List[Dict]):
+def inject_element_labels(page: Page, elements: list[dict]):
     """
     Inject visual labels on page (Set-of-Marks approach).
     Overlay element IDs as red badges for visual debugging.
@@ -263,7 +263,7 @@ def inject_element_labels(page: Page, elements: List[Dict]):
         """
 
         page.evaluate(js_code, elements[:20])  # Label first 20 elements
-    except Exception as e:
+    except Exception:
         # Non-critical - labels are just for debugging
         pass
 
@@ -272,7 +272,7 @@ def inject_element_labels(page: Page, elements: List[Dict]):
 # ACTION EXECUTION
 # ============================================================================
 
-def execute_action(page: Page, action: Dict, elements: List[Dict]) -> Tuple[bool, str]:
+def execute_action(page: Page, action: dict, elements: list[dict]) -> tuple[bool, str]:
     """
     Execute action from LLM response.
 
@@ -352,7 +352,7 @@ def execute_action(page: Page, action: Dict, elements: List[Dict]) -> Tuple[bool
                     page.get_by_placeholder(name).fill(value, timeout=5000)
                 except:
                     # Try generic input
-                    page.locator(f'input[type="text"], input[type="search"], textarea').first.fill(value, timeout=5000)
+                    page.locator('input[type="text"], input[type="search"], textarea').first.fill(value, timeout=5000)
 
             # Small delay for UI to update
             time.sleep(0.5)
@@ -402,9 +402,9 @@ def call_agent_llm(
     goal: str,
     url: str,
     elements_text: str,
-    history: List[str],
+    history: list[str],
     step: int
-) -> Optional[Dict]:
+) -> dict | None:
     """
     Call Claude Opus 4.1 to decide next action.
 
@@ -483,7 +483,7 @@ Now output your next action as JSON:"""
         print(f"🤖 Agent decision: {json.dumps(action, indent=2)}")
         return action
 
-    except json.JSONDecodeError as e:
+    except json.JSONDecodeError:
         print(f"❌ Failed to parse LLM response as JSON: {text}")
         return None
     except Exception as e:

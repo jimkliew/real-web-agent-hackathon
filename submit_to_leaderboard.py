@@ -4,19 +4,21 @@ Leaderboard Submission Script
 Submits our agent to the AGI leaderboard to get a baseline score
 """
 
+import logging
 import os
 import sys
-import logging
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 load_dotenv()
 sys.path.insert(0, str(Path(__file__).parent))
 
-from config import Config
 from agisdk.REAL.harness import harness
+
 from agent.utils.agi_integration_v2 import CustomAgentArgs
 from agent.utils.score_tracker import record_submission
+from config import Config
 
 # Setup logging
 logging.basicConfig(

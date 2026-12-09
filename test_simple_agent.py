@@ -4,6 +4,7 @@ Quick test of SimpleWinningAgent integration
 """
 
 import os
+
 from config import Config
 
 # Import harness
@@ -13,6 +14,7 @@ except ImportError:
     from agisdk.REAL.browsergym.experiments import harness
 
 from agent.utils.agi_integration_v2 import CustomAgentArgs
+
 
 def test_simple_agent():
     """Test the simple winning agent on a single task"""
@@ -35,7 +37,7 @@ def test_simple_agent():
     task_id = "v1.omnizon-1"
 
     print(f"\n🧪 Testing on: {task_id}")
-    print(f"Expected: Search for a product and display results")
+    print("Expected: Search for a product and display results")
     print()
 
     try:

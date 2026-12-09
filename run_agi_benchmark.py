@@ -3,11 +3,12 @@
 Run agent on AGI benchmark using proper AGI SDK harness
 """
 
+import argparse
+import logging
 import os
 import sys
-import logging
-import argparse
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 # Load environment
@@ -23,8 +24,9 @@ logger = logging.getLogger(__name__)
 # Add project to path
 sys.path.insert(0, str(Path(__file__).parent))
 
-from agent.utils.agi_integration import CustomAgent, CustomAgentArgs
 from agisdk.REAL.browsergym.experiments import EnvArgs, ExpArgs
+
+from agent.utils.agi_integration import CustomAgentArgs
 
 
 def main():

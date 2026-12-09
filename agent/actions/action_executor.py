@@ -3,10 +3,10 @@ Action Executor
 Implements 5 core actions: click, type, scroll, go_back, send_msg
 """
 
-from typing import Dict, Any, Optional
 import asyncio
-from enum import Enum
 import logging
+from enum import Enum
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +38,7 @@ class ActionExecutor:
         self.max_retries = max_retries
         self.timeout = timeout
 
-    async def execute(self, action: Dict[str, Any], element_map: Dict = None) -> Dict[str, Any]:
+    async def execute(self, action: dict[str, Any], element_map: dict = None) -> dict[str, Any]:
         """
         Execute an action with retry logic
 
@@ -86,7 +86,7 @@ class ActionExecutor:
                 return result
 
             except Exception as e:
-                error_msg = f"Error executing {action_type}: {str(e)}"
+                error_msg = f"Error executing {action_type}: {e!s}"
                 logger.error(error_msg)
 
                 if attempt < self.max_retries - 1:
@@ -97,7 +97,7 @@ class ActionExecutor:
 
         return {'success': False, 'error': 'Max retries exceeded'}
 
-    async def _execute_click(self, action: Dict, element_map: Dict) -> Dict:
+    async def _execute_click(self, action: dict, element_map: dict) -> dict:
         """Execute click action"""
         element_id = action.get('element_id')
 
@@ -118,7 +118,7 @@ class ActionExecutor:
                         'success': True,
                         'message': f'Clicked element {element_id}'
                     }
-                except Exception as e:
+                except Exception:
                     continue
 
             return {
@@ -128,7 +128,7 @@ class ActionExecutor:
 
         return {'success': False, 'error': f'Element {element_id} not in map'}
 
-    async def _execute_type(self, action: Dict, element_map: Dict) -> Dict:
+    async def _execute_type(self, action: dict, element_map: dict) -> dict:
         """Execute type action"""
         element_id = action.get('element_id')
         text = action.get('text', '')
@@ -152,7 +152,7 @@ class ActionExecutor:
                         'success': True,
                         'message': f'Typed "{text}" into element {element_id}'
                     }
-                except Exception as e:
+                except Exception:
                     continue
 
             return {
@@ -162,7 +162,7 @@ class ActionExecutor:
 
         return {'success': False, 'error': f'Element {element_id} not in map'}
 
-    async def _execute_scroll(self, action: Dict) -> Dict:
+    async def _execute_scroll(self, action: dict) -> dict:
         """Execute scroll action"""
         direction = action.get('direction', 'down')
         amount = action.get('amount', 500)
@@ -186,7 +186,7 @@ class ActionExecutor:
         except Exception as e:
             return {'success': False, 'error': str(e)}
 
-    async def _execute_go_back(self) -> Dict:
+    async def _execute_go_back(self) -> dict:
         """Execute go back action"""
         try:
             await self.page.go_back(timeout=self.timeout)
@@ -195,7 +195,7 @@ class ActionExecutor:
         except Exception as e:
             return {'success': False, 'error': str(e)}
 
-    async def _execute_send_msg(self, action: Dict) -> Dict:
+    async def _execute_send_msg(self, action: dict) -> dict:
         """Execute send message action"""
         message = action.get('message', '')
         return {
@@ -204,7 +204,7 @@ class ActionExecutor:
             'user_message': message
         }
 
-    def _build_selectors(self, element_info: Dict) -> list:
+    def _build_selectors(self, element_info: dict) -> list:
         """
         Build multiple selector strategies for finding element
         Returns list of selectors to try in order

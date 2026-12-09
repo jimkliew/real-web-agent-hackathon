@@ -4,7 +4,6 @@ Detects when agent is trapped in dialogs/modals and provides escape actions
 """
 
 import logging
-from typing import Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -26,7 +25,7 @@ class DialogDetector:
             'no thanks', 'not now', 'skip', 'later'
         ]
 
-    def detect_dialog(self, elements: List[Dict], element_count: int) -> Optional[Dict]:
+    def detect_dialog(self, elements: list[dict], element_count: int) -> dict | None:
         """
         Detect if currently in a dialog modal
 
@@ -85,7 +84,7 @@ class DialogDetector:
 
         return None
 
-    def find_close_button(self, elements: List[Dict]) -> Optional[Dict]:
+    def find_close_button(self, elements: list[dict]) -> dict | None:
         """
         Find close/cancel/dismiss button in elements
 
@@ -142,7 +141,7 @@ class DialogDetector:
 
         return priority_map.get(keyword, 10)
 
-    def get_escape_action(self, dialog_info: Dict) -> Optional[Dict]:
+    def get_escape_action(self, dialog_info: dict) -> dict | None:
         """
         Get action to escape from dialog
 
@@ -177,7 +176,7 @@ class DialogDetector:
 
     def should_escape_dialog(
         self,
-        dialog_info: Dict,
+        dialog_info: dict,
         current_goal: str,
         consecutive_dialog_detections: int = 0
     ) -> bool:
@@ -214,7 +213,7 @@ class DialogDetector:
         relevant_keywords = [kw for kw in goal_keywords if len(kw) > 3]
 
         if any(keyword in dialog_text for keyword in relevant_keywords):
-            logger.info(f"ℹ️  Dialog might be relevant to goal (contains keywords)")
+            logger.info("ℹ️  Dialog might be relevant to goal (contains keywords)")
             return False
 
         # Common dialogs to always escape
@@ -226,7 +225,7 @@ class DialogDetector:
         ]
 
         if any(pattern in dialog_text for pattern in escape_patterns):
-            logger.info(f"🚫 Dialog is off-task (matches escape pattern) - escaping!")
+            logger.info("🚫 Dialog is off-task (matches escape pattern) - escaping!")
             return True
 
         # Default: escape dialogs with low element counts

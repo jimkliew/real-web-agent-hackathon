@@ -6,7 +6,6 @@ Based on Agent-E architecture proven to give +15% improvement
 
 import json
 import logging
-from typing import List, Dict, Any, Optional
 from dataclasses import dataclass
 
 from config import Config
@@ -23,7 +22,7 @@ class Subtask:
     expected_outcome: str
     confidence: float = 0.0
     completed: bool = False
-    result: Optional[Dict] = None
+    result: dict | None = None
 
 
 class HierarchicalPlanner:
@@ -45,10 +44,10 @@ class HierarchicalPlanner:
             llm_client: LLM client for task decomposition (ReActAgent)
         """
         self.llm = llm_client
-        self.current_plan: List[Subtask] = []
-        self.execution_history: List[Dict] = []
+        self.current_plan: list[Subtask] = []
+        self.execution_history: list[dict] = []
 
-    async def decompose_task(self, goal: str, context: Dict = None) -> List[Subtask]:
+    async def decompose_task(self, goal: str, context: dict = None) -> list[Subtask]:
         """
         Decompose complex task into 3-5 simple subtasks
 
@@ -108,7 +107,7 @@ class HierarchicalPlanner:
             )
             return [fallback_subtask]
 
-    def _build_decomposition_prompt(self, goal: str, context: Dict = None) -> str:
+    def _build_decomposition_prompt(self, goal: str, context: dict = None) -> str:
         """Build prompt for LLM to decompose task"""
 
         context_str = ""
@@ -177,7 +176,7 @@ Return ONLY a JSON array of objects with this exact format:
 """
         return prompt
 
-    def _parse_decomposition_response(self, response: Dict, original_goal: str) -> List[Dict]:
+    def _parse_decomposition_response(self, response: dict, original_goal: str) -> list[dict]:
         """Parse LLM response into subtask list"""
 
         try:
@@ -213,14 +212,14 @@ Return ONLY a JSON array of objects with this exact format:
                         return normalized
 
             # Fallback: try to split the goal into logical steps
-            logger.warning(f"⚠️ Could not parse LLM response, using fallback decomposition")
+            logger.warning("⚠️ Could not parse LLM response, using fallback decomposition")
             return self._fallback_decomposition(original_goal)
 
         except Exception as e:
             logger.error(f"❌ Error parsing decomposition: {e}")
             return self._fallback_decomposition(original_goal)
 
-    def _fallback_decomposition(self, goal: str) -> List[Dict]:
+    def _fallback_decomposition(self, goal: str) -> list[dict]:
         """Fallback decomposition if LLM fails"""
 
         goal_lower = goal.lower()
@@ -275,14 +274,14 @@ Return ONLY a JSON array of objects with this exact format:
                 {'description': 'Execute required actions', 'goal': 'Perform task actions', 'expected_outcome': 'Actions completed'}
             ]
 
-    def get_next_subtask(self) -> Optional[Subtask]:
+    def get_next_subtask(self) -> Subtask | None:
         """Get the next incomplete subtask"""
         for subtask in self.current_plan:
             if not subtask.completed:
                 return subtask
         return None
 
-    def mark_subtask_complete(self, subtask_id: int, result: Dict, confidence: float):
+    def mark_subtask_complete(self, subtask_id: int, result: dict, confidence: float):
         """Mark a subtask as completed"""
         for subtask in self.current_plan:
             if subtask.id == subtask_id:
@@ -292,7 +291,7 @@ Return ONLY a JSON array of objects with this exact format:
                 logger.info(f"✅ Subtask {subtask_id} completed (confidence: {confidence:.2f})")
                 break
 
-    def get_progress(self) -> Dict:
+    def get_progress(self) -> dict:
         """Get current execution progress"""
         completed = sum(1 for s in self.current_plan if s.completed)
         total = len(self.current_plan)
@@ -314,10 +313,10 @@ Return ONLY a JSON array of objects with this exact format:
         progress = self.get_progress()
 
         summary = f"\n{'='*60}\n"
-        summary += f"📊 TASK EXECUTION SUMMARY\n"
+        summary += "📊 TASK EXECUTION SUMMARY\n"
         summary += f"{'='*60}\n"
         summary += f"Progress: {progress['completed']}/{progress['total']} subtasks completed\n"
-        summary += f"\nSubtask Details:\n"
+        summary += "\nSubtask Details:\n"
 
         for subtask in self.current_plan:
             status = "✅" if subtask.completed else "⏳"

@@ -6,7 +6,6 @@ import json
 import os
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List
 
 
 class ScoreTracker:
@@ -22,7 +21,7 @@ class ScoreTracker:
         self.scores_file = Path(scores_file)
         self.scores_data = self._load_scores()
 
-    def _load_scores(self) -> Dict:
+    def _load_scores(self) -> dict:
         """Load existing scores from file"""
         if self.scores_file.exists():
             try:
@@ -98,7 +97,7 @@ class ScoreTracker:
         return len(self.scores_data["runs"])
 
 
-def record_submission(results: Dict, run_name: str = "Baseline", notes: str = ""):
+def record_submission(results: dict, run_name: str = "Baseline", notes: str = ""):
     """
     Helper function to record a submission result
 

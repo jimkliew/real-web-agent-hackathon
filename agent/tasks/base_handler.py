@@ -4,7 +4,6 @@ Provides common utilities and patterns for robust task execution
 """
 import logging
 import re
-from typing import Dict, List, Optional, Tuple
 from abc import ABC, abstractmethod
 
 logger = logging.getLogger(__name__)
@@ -32,10 +31,9 @@ class BaseTaskHandler(ABC):
         Returns:
             True if this handler should be used for this task
         """
-        pass
 
     @abstractmethod
-    def execute(self, goal: str, elements: List[Dict], current_state: Dict) -> Optional[Dict]:
+    def execute(self, goal: str, elements: list[dict], current_state: dict) -> dict | None:
         """
         Execute the task using specialized logic
 
@@ -47,12 +45,11 @@ class BaseTaskHandler(ABC):
         Returns:
             Action dict if handler wants to take action, None if falling back to ReAct
         """
-        pass
 
     # Utility methods
 
-    def find_element_by_text(self, elements: List[Dict], text: str,
-                            case_sensitive: bool = False) -> Optional[Dict]:
+    def find_element_by_text(self, elements: list[dict], text: str,
+                            case_sensitive: bool = False) -> dict | None:
         """Find element containing specific text"""
         search_text = text if case_sensitive else text.lower()
 
@@ -64,18 +61,18 @@ class BaseTaskHandler(ABC):
                 return elem
         return None
 
-    def find_element_by_pattern(self, elements: List[Dict], pattern: str) -> Optional[Dict]:
+    def find_element_by_pattern(self, elements: list[dict], pattern: str) -> dict | None:
         """Find element matching regex pattern"""
         for elem in elements:
             if re.search(pattern, elem.get('name', ''), re.IGNORECASE):
                 return elem
         return None
 
-    def find_elements_by_role(self, elements: List[Dict], role: str) -> List[Dict]:
+    def find_elements_by_role(self, elements: list[dict], role: str) -> list[dict]:
         """Find all elements with specific role"""
         return [e for e in elements if e.get('role', '').lower() == role.lower()]
 
-    def find_input_field(self, elements: List[Dict], label_text: str) -> Optional[Dict]:
+    def find_input_field(self, elements: list[dict], label_text: str) -> dict | None:
         """Find input field by label or placeholder"""
         # Try exact label match
         for elem in elements:
@@ -85,11 +82,11 @@ class BaseTaskHandler(ABC):
                     return elem
         return None
 
-    def find_button(self, elements: List[Dict], button_text: str) -> Optional[Dict]:
+    def find_button(self, elements: list[dict], button_text: str) -> dict | None:
         """Find button by text or aria-label"""
         return self.find_element_by_text(elements, button_text)
 
-    def count_email_listitems(self, elements: List[Dict]) -> int:
+    def count_email_listitems(self, elements: list[dict]) -> int:
         """Count email list items (excluding menu items)"""
         count = 0
         for elem in elements:
@@ -100,7 +97,7 @@ class BaseTaskHandler(ABC):
                     count += 1
         return count
 
-    def extract_email_info(self, listitem_name: str) -> Dict[str, str]:
+    def extract_email_info(self, listitem_name: str) -> dict[str, str]:
         """
         Parse email listitem name to extract sender, subject, etc.
         Format: "Email from [sender], [subject]"

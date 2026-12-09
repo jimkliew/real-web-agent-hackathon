@@ -3,15 +3,15 @@ Base Agent - Orchestrates the entire agent execution
 Combines perception, reasoning, and action execution
 """
 
-from typing import Dict, List, Any, Optional
 import asyncio
 import logging
 from datetime import datetime
+from typing import Any
 
-from config import Config
-from agent.perception.accessibility_tree import AccessibilityTreeParser
 from agent.actions.action_executor import ActionExecutor
 from agent.core.react_agent import ReActAgent
+from agent.perception.accessibility_tree import AccessibilityTreeParser
+from config import Config
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +51,7 @@ class BaseAgent:
         self.action_history = []
         self.step_count = 0
 
-    async def execute_task(self, goal: str, page) -> Dict[str, Any]:
+    async def execute_task(self, goal: str, page) -> dict[str, Any]:
         """
         Execute a task on the given page
 
@@ -169,7 +169,7 @@ class BaseAgent:
             start_time=start_time
         )
 
-    async def _perceive(self, page) -> Dict[str, Any]:
+    async def _perceive(self, page) -> dict[str, Any]:
         """Get current page state"""
         try:
             # Get HTML
@@ -211,12 +211,12 @@ class BaseAgent:
         if len(self.action_history) >= 4:
             last_4_urls = [a.get('url', '') for a in self.action_history[-4:]]
             if last_4_urls[0] == last_4_urls[2] and last_4_urls[1] == last_4_urls[3]:
-                logger.warning(f"Stuck: Oscillating between pages")
+                logger.warning("Stuck: Oscillating between pages")
                 return True
 
         return False
 
-    def _get_recovery_action(self, current_state: Dict) -> Optional[Dict]:
+    def _get_recovery_action(self, current_state: dict) -> dict | None:
         """
         Generate recovery action when stuck
         """
@@ -234,9 +234,9 @@ class BaseAgent:
         self,
         success: bool,
         message: str,
-        details: Dict = None,
+        details: dict = None,
         start_time: datetime = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Build final result dictionary"""
         result = {
             'success': success,

@@ -3,7 +3,6 @@ Task Handler Manager
 Coordinates task-specific handlers for optimized task execution
 """
 import logging
-from typing import Dict, List, Optional
 
 from .task3_compose import ComposeEmailHandler
 from .task4_count_starred import CountStarredHandler
@@ -37,7 +36,7 @@ class TaskHandlerManager:
 
         logger.info(f"Initialized TaskHandlerManager with {len(self.handlers)} handlers")
 
-    def get_action(self, goal: str, elements: List[Dict], current_state: Dict) -> Optional[Dict]:
+    def get_action(self, goal: str, elements: list[dict], current_state: dict) -> dict | None:
         """
         Try to handle task with specialized handler
         Returns action dict if handler takes over, None if falling back to ReAct
@@ -63,7 +62,7 @@ class TaskHandlerManager:
                         logger.info(f"→ Handler action: {action.get('type', 'unknown')}")
                         return action
                     else:
-                        logger.info(f"→ Handler returned None, continuing...")
+                        logger.info("→ Handler returned None, continuing...")
                         # Handler wants to wait or observe, return None to let agent cycle
 
                 except Exception as e:

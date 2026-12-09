@@ -4,8 +4,8 @@ Uses page.accessibility.snapshot() for proper accessibility tree extraction
 Filters to only interactive roles: button, link, textbox, checkbox, combobox, menuitem
 """
 
-from typing import Dict, List, Any, Optional
 import logging
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +30,7 @@ class PlaywrightAccessibilityParser:
         self.element_map = {}  # Maps element_id to element info
         self.element_counter = 0
 
-    def get_accessibility_tree(self, page) -> Dict[str, Any]:
+    def get_accessibility_tree(self, page) -> dict[str, Any]:
         """
         Extract accessibility tree from page using Playwright API
 
@@ -84,7 +84,7 @@ class PlaywrightAccessibilityParser:
                 'count': 0
             }
 
-    def _extract_elements(self, node: Dict, elements: List[Dict], depth: int = 0, max_depth: int = 50):
+    def _extract_elements(self, node: dict, elements: list[dict], depth: int = 0, max_depth: int = 50):
         """
         Recursively extract elements from accessibility tree
 
@@ -128,7 +128,7 @@ class PlaywrightAccessibilityParser:
         for child in children:
             self._extract_elements(child, elements, depth + 1, max_depth)
 
-    def format_elements_for_llm(self, elements: List[Dict]) -> str:
+    def format_elements_for_llm(self, elements: list[dict]) -> str:
         """
         Format elements in the required format: [ID] Role "Name" Value
 
@@ -158,12 +158,12 @@ class PlaywrightAccessibilityParser:
 
         return "\n".join(lines)
 
-    def get_element_by_id(self, element_id: int) -> Optional[Dict]:
+    def get_element_by_id(self, element_id: int) -> dict | None:
         """Get element info by ID"""
         return self.element_map.get(element_id)
 
 
-def extract_interactive_elements(page) -> tuple[List[Dict], Dict[int, Dict]]:
+def extract_interactive_elements(page) -> tuple[list[dict], dict[int, dict]]:
     """
     Convenience function to extract interactive elements from page
 
