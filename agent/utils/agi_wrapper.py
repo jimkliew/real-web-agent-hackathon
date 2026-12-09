@@ -3,8 +3,9 @@ AGI SDK Wrapper
 Integrates our agent with the AGI benchmark harness
 """
 
-from typing import Dict, Any, Optional
 import logging
+from typing import Any
+
 from agisdk import AGIHarness
 
 logger = logging.getLogger(__name__)
@@ -36,7 +37,7 @@ class AGIWrapper:
         self.headless = headless
         self.max_steps = max_steps
 
-    async def run_task(self, task_name: str) -> Dict[str, Any]:
+    async def run_task(self, task_name: str) -> dict[str, Any]:
         """
         Run a single task from AGI benchmark
 
@@ -88,7 +89,7 @@ class AGIWrapper:
                 'error': str(e)
             }
 
-    async def run_benchmark(self, task_names: Optional[list] = None) -> Dict[str, Any]:
+    async def run_benchmark(self, task_names: list | None = None) -> dict[str, Any]:
         """
         Run multiple benchmark tasks
 
@@ -143,7 +144,7 @@ class AGIWrapper:
 
         # Print summary
         logger.info(f"\n{'='*50}")
-        logger.info(f"BENCHMARK SUMMARY")
+        logger.info("BENCHMARK SUMMARY")
         logger.info(f"{'='*50}")
         logger.info(f"Success Rate: {success_rate:.1%}")
         logger.info(f"Successes: {successes}/{len(task_names)}")

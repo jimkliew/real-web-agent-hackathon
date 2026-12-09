@@ -3,7 +3,7 @@ Task 6 Handler: Search and Check Read Status
 Finds emails by subject and reports their read/unread status
 """
 import logging
-from typing import Dict, List, Optional
+
 from .base_handler import BaseTaskHandler
 
 logger = logging.getLogger(__name__)
@@ -27,7 +27,7 @@ class SearchStatusHandler(BaseTaskHandler):
         return ('find' in goal_lower or 'search' in goal_lower) and \
                ('read' in goal_lower or 'unread' in goal_lower)
 
-    def execute(self, goal: str, elements: List[Dict], current_state: Dict) -> Optional[Dict]:
+    def execute(self, goal: str, elements: list[dict], current_state: dict) -> dict | None:
         """Execute search and status check workflow"""
 
         if not self.search_subject:
@@ -59,7 +59,7 @@ class SearchStatusHandler(BaseTaskHandler):
 
         self.log_action("PARSED", f"Search subject: {self.search_subject}")
 
-    def _search_for_email(self, elements: List[Dict]) -> Optional[Dict]:
+    def _search_for_email(self, elements: list[dict]) -> dict | None:
         """Search for email in visible list"""
 
         # Strategy 1: Scan visible emails first
@@ -86,7 +86,7 @@ class SearchStatusHandler(BaseTaskHandler):
         self.log_action("SCROLLING", "Email not found, scrolling down")
         return {'type': 'scroll', 'direction': 'down', 'amount': 500}
 
-    def _check_read_status(self, elements: List[Dict]) -> Optional[Dict]:
+    def _check_read_status(self, elements: list[dict]) -> dict | None:
         """Check if email is read or unread"""
 
         if not self.found_email:

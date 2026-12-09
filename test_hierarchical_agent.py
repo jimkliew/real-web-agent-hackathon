@@ -7,6 +7,7 @@ Uses agi_integration_v2.py which has the hierarchical planner
 import os
 import sys
 import time
+
 from config import Config
 
 # Import harness
@@ -29,7 +30,7 @@ def run_single_task_hierarchical(task_id: str):
     print(f"Model: {Config.MODEL_NAME}")
     print(f"Max Steps: {Config.MAX_STEPS}")
     print(f"Hierarchical Planning: {Config.ENABLE_HIERARCHICAL}")
-    print(f"Using: agi_integration_v2.py (with hierarchical planner)")
+    print("Using: agi_integration_v2.py (with hierarchical planner)")
     print(f"{'='*70}\n")
 
     try:
@@ -90,4 +91,4 @@ if __name__ == "__main__":
     task_id = sys.argv[1] if len(sys.argv) > 1 else "v1.gomail-1"
 
     success = run_single_task_hierarchical(task_id)
-    exit(0 if success else 1)
+    sys.exit(0 if success else 1)

@@ -3,7 +3,7 @@ Task 4 Handler: Count Starred Emails
 Robust implementation for counting emails in specific categories
 """
 import logging
-from typing import Dict, List, Optional
+
 from .base_handler import BaseTaskHandler
 
 logger = logging.getLogger(__name__)
@@ -28,7 +28,7 @@ class CountStarredHandler(BaseTaskHandler):
         return ('how many' in goal_lower or 'count' in goal_lower) and \
                any(cat in goal_lower for cat in ['starred', 'sent', 'draft', 'trash', 'spam'])
 
-    def execute(self, goal: str, elements: List[Dict], current_state: Dict) -> Optional[Dict]:
+    def execute(self, goal: str, elements: list[dict], current_state: dict) -> dict | None:
         """Execute count workflow"""
 
         # Parse goal to extract category
@@ -57,7 +57,7 @@ class CountStarredHandler(BaseTaskHandler):
 
         self.log_action("PARSED", f"Category={self.category}")
 
-    def _navigate_to_category(self, elements: List[Dict]) -> Optional[Dict]:
+    def _navigate_to_category(self, elements: list[dict]) -> dict | None:
         """Navigate to the target category"""
 
         # Find category menu item
@@ -82,7 +82,7 @@ class CountStarredHandler(BaseTaskHandler):
             current_count = len(elements)
             if self.detect_state_change(self.prev_element_count, current_count, threshold=5):
                 # State changed, we're likely in the category now
-                self.log_action("NAVIGATED", f"State changed, moving to count")
+                self.log_action("NAVIGATED", "State changed, moving to count")
                 self.state = 'count'
                 return None  # Let count happen next cycle
             else:
@@ -96,7 +96,7 @@ class CountStarredHandler(BaseTaskHandler):
         self.log_action("NOT_FOUND", f"{self.category} menu item not found")
         return None
 
-    def _count_and_report(self, elements: List[Dict]) -> Optional[Dict]:
+    def _count_and_report(self, elements: list[dict]) -> dict | None:
         """Count emails and report the answer"""
 
         # Count email listitems

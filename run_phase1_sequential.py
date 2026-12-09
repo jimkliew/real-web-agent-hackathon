@@ -5,9 +5,10 @@ Runs one task at a time to avoid rate limit issues
 """
 
 import os
-from datetime import datetime
-from config import Config
+import sys
 import time
+
+from config import Config
 
 # Import harness
 try:
@@ -102,8 +103,8 @@ def main():
     print(f"Agent: {Config.get_agent_full_name()}")
     print(f"Model: {Config.MODEL_NAME}")
     print(f"Tasks: {len(PHASE1_TASKS)}")
-    print(f"Mode: Sequential (one at a time)")
-    print(f"Estimated time: 15-25 minutes")
+    print("Mode: Sequential (one at a time)")
+    print("Estimated time: 15-25 minutes")
     print("="*70)
 
     results_dir = "./phase1_results_sequential"
@@ -168,4 +169,4 @@ def main():
 
 if __name__ == "__main__":
     success, fail = main()
-    exit(0 if fail == 0 else 1)
+    sys.exit(0 if fail == 0 else 1)

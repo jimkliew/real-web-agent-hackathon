@@ -4,12 +4,13 @@ Main runner script for the web agent
 Phase 1: Basic ReAct agent with AGI SDK integration
 """
 
-import asyncio
 import argparse
+import asyncio
 import logging
 import os
 import sys
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 # Add project root to path

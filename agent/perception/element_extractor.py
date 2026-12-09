@@ -3,10 +3,9 @@ Robust Element Extractor for Accessibility Trees
 Extracts interactive elements from browsergym axtree_object with 100% reliability
 """
 
-from typing import Dict, List, Optional, Set, Tuple
+import logging
 from dataclasses import dataclass, field
 from enum import Enum
-import logging
 
 logger = logging.getLogger(__name__)
 
@@ -64,8 +63,8 @@ class InteractiveElement:
     bid: str
     role: str
     name: str
-    value: Optional[str] = None
-    properties: Dict[str, any] = field(default_factory=dict)
+    value: str | None = None
+    properties: dict[str, any] = field(default_factory=dict)
     interactable: bool = True
     selector: str = ""
 
@@ -84,7 +83,7 @@ class InteractiveElement:
             return clean_name[:100] if clean_name else self.bid
         return self.bid
 
-    def to_dict(self) -> Dict:
+    def to_dict(self) -> dict:
         """Convert to dictionary for agent consumption"""
         return {
             'id': self.bid,
@@ -115,7 +114,7 @@ class ElementExtractor:
     """
 
     # Roles that are definitely interactive
-    INTERACTIVE_ROLES: Set[str] = {
+    INTERACTIVE_ROLES: set[str] = {
         'button', 'link', 'textbox', 'searchbox', 'combobox',
         'checkbox', 'radio', 'menuitem', 'menuitemcheckbox',
         'menuitemradio', 'tab', 'switch', 'spinbutton', 'slider',
@@ -123,13 +122,13 @@ class ElementExtractor:
     }
 
     # Roles that might be interactive based on properties
-    POTENTIALLY_INTERACTIVE_ROLES: Set[str] = {
+    POTENTIALLY_INTERACTIVE_ROLES: set[str] = {
         'generic', 'group', 'region', 'article', 'navigation',
         'complementary', 'contentinfo', 'banner', 'main'
     }
 
     # Properties that indicate interactability
-    INTERACTIVE_PROPERTIES: Set[str] = {
+    INTERACTIVE_PROPERTIES: set[str] = {
         'clickable', 'focusable', 'editable', 'required'
     }
 
@@ -141,10 +140,10 @@ class ElementExtractor:
             max_elements: Maximum number of elements to extract (prevents overflow)
         """
         self.max_elements = max_elements
-        self.elements: List[InteractiveElement] = []
-        self.seen_bids: Set[str] = set()
+        self.elements: list[InteractiveElement] = []
+        self.seen_bids: set[str] = set()
 
-    def extract(self, axtree_object: Dict) -> List[InteractiveElement]:
+    def extract(self, axtree_object: dict) -> list[InteractiveElement]:
         """
         Extract interactive elements from accessibility tree
 
@@ -201,8 +200,8 @@ class ElementExtractor:
 
     def _extract_from_nodes(
         self,
-        nodes: List[Dict],
-        node_id_to_idx: Dict[str, int]
+        nodes: list[dict],
+        node_id_to_idx: dict[str, int]
     ) -> None:
         """
         Extract elements by traversing all nodes
@@ -227,7 +226,7 @@ class ElementExtractor:
                 logger.debug(f"Error processing node {idx}: {e}")
                 continue
 
-    def _process_node(self, node: Dict) -> Optional[InteractiveElement]:
+    def _process_node(self, node: dict) -> InteractiveElement | None:
         """
         Process a single node and extract element if interactive
 
@@ -285,7 +284,7 @@ class ElementExtractor:
 
         return element
 
-    def _is_interactive(self, role: str, node: Dict) -> bool:
+    def _is_interactive(self, role: str, node: dict) -> bool:
         """
         Determine if a node is interactive
 
@@ -332,7 +331,7 @@ class ElementExtractor:
 
         return False
 
-    def _extract_properties(self, node: Dict) -> Dict[str, any]:
+    def _extract_properties(self, node: dict) -> dict[str, any]:
         """
         Extract relevant properties from node
 
@@ -361,14 +360,12 @@ class ElementExtractor:
             prop_value = prop_value_obj.get('value')
 
             # Store relevant properties
-            if prop_name in ('required', 'focused', 'disabled', 'readonly', 'checked'):
-                properties[prop_name] = prop_value
-            elif prop_name == 'placeholder':
+            if prop_name in ('required', 'focused', 'disabled', 'readonly', 'checked') or prop_name == 'placeholder':
                 properties[prop_name] = prop_value
 
         return properties
 
-    def _sort_by_importance(self, elements: List[InteractiveElement]) -> List[InteractiveElement]:
+    def _sort_by_importance(self, elements: list[InteractiveElement]) -> list[InteractiveElement]:
         """
         Sort elements by importance for agent decision-making
 
@@ -384,7 +381,7 @@ class ElementExtractor:
         Returns:
             Sorted list
         """
-        def importance_score(elem: InteractiveElement) -> Tuple[int, str]:
+        def importance_score(elem: InteractiveElement) -> tuple[int, str]:
             role = elem.role.lower()
 
             # Primary interactive elements
@@ -413,7 +410,7 @@ class ElementExtractor:
 
         return sorted(elements, key=importance_score)
 
-    def extract_to_dict_list(self, axtree_object: Dict) -> List[Dict]:
+    def extract_to_dict_list(self, axtree_object: dict) -> list[dict]:
         """
         Convenience method to extract and convert to dict list
 
@@ -428,9 +425,9 @@ class ElementExtractor:
 
 
 def extract_interactive_elements(
-    axtree_object: Dict,
+    axtree_object: dict,
     max_elements: int = 50
-) -> List[Dict]:
+) -> list[dict]:
     """
     Convenience function for extracting interactive elements
 

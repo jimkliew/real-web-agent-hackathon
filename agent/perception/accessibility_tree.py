@@ -3,9 +3,10 @@ Accessibility Tree Parser
 Achieves 90%+ token reduction while preserving semantic structure
 """
 
-from typing import Dict, List, Any, Optional
-from bs4 import BeautifulSoup
 import re
+from typing import Any
+
+from bs4 import BeautifulSoup
 
 
 class AccessibilityTreeParser:
@@ -30,7 +31,7 @@ class AccessibilityTreeParser:
         self.element_counter = 0
         self.element_map = {}  # Maps element_id to element info
 
-    def parse(self, html: str, url: str = "") -> Dict[str, Any]:
+    def parse(self, html: str, url: str = "") -> dict[str, Any]:
         """
         Parse HTML into accessibility tree
 
@@ -67,7 +68,7 @@ class AccessibilityTreeParser:
             'url': url
         }
 
-    def _build_tree(self, element, depth: int = 0, max_depth: int = 15) -> Optional[Dict]:
+    def _build_tree(self, element, depth: int = 0, max_depth: int = 15) -> dict | None:
         """
         Recursively build accessibility tree
         Only includes interactive elements and their context
@@ -197,7 +198,7 @@ class AccessibilityTreeParser:
         text = re.sub(r'\s+', ' ', text).strip()
         return text[:2000]  # Limit to 2000 chars
 
-    def format_tree_for_llm(self, tree_data: Dict) -> str:
+    def format_tree_for_llm(self, tree_data: dict) -> str:
         """
         Format accessibility tree as concise string for LLM
         """

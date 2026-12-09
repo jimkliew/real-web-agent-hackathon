@@ -4,7 +4,7 @@ Composes an email and schedules it to be sent at a specific date/time
 """
 import logging
 import re
-from typing import Dict, List, Optional
+
 from .base_handler import BaseTaskHandler
 
 logger = logging.getLogger(__name__)
@@ -49,7 +49,7 @@ class ScheduleEmailHandler(BaseTaskHandler):
 
         return has_schedule and has_email and has_timing
 
-    def execute(self, goal: str, elements: List[Dict], current_state: Dict) -> Optional[Dict]:
+    def execute(self, goal: str, elements: list[dict], current_state: dict) -> dict | None:
         """Execute schedule email workflow"""
 
         # Parse goal on first execution
@@ -119,7 +119,7 @@ class ScheduleEmailHandler(BaseTaskHandler):
                        f"To={self.recipient}, Subj={self.subject}, "
                        f"Date={self.schedule_date}, Time={self.schedule_time}")
 
-    def _find_and_click_compose(self, elements: List[Dict]) -> Optional[Dict]:
+    def _find_and_click_compose(self, elements: list[dict]) -> dict | None:
         """Find and click compose button (reuse Task 3 logic)"""
 
         # Strategy 1: Look for "Compose" button
@@ -184,7 +184,7 @@ class ScheduleEmailHandler(BaseTaskHandler):
         self.log_action("NOT_FOUND", f"Compose button not found (attempt {self.scroll_attempts}/{self.max_scroll_attempts})")
         return {'type': 'scroll', 'direction': 'up', 'amount': 300}
 
-    def _fill_email_fields(self, elements: List[Dict]) -> Optional[Dict]:
+    def _fill_email_fields(self, elements: list[dict]) -> dict | None:
         """Fill To, Subject, and Body fields"""
 
         if self.fields_filled:
@@ -205,7 +205,7 @@ class ScheduleEmailHandler(BaseTaskHandler):
         # Fill Subject field
         subject_field = self.find_input_field(elements, 'Subject')
         if subject_field and self.subject:
-            self.log_action("FILLING", f"Subject field")
+            self.log_action("FILLING", "Subject field")
             return {
                 'type': 'fill',
                 'element_id': subject_field['id'],
@@ -232,7 +232,7 @@ class ScheduleEmailHandler(BaseTaskHandler):
         self.state = 'open_schedule'
         return None
 
-    def _open_schedule_menu(self, elements: List[Dict]) -> Optional[Dict]:
+    def _open_schedule_menu(self, elements: list[dict]) -> dict | None:
         """Open the schedule send menu"""
 
         # Look for "Schedule send" button
@@ -295,7 +295,7 @@ class ScheduleEmailHandler(BaseTaskHandler):
         self.log_action("NOT_FOUND", f"Schedule menu not found (attempt {self.schedule_menu_attempts}/{self.max_schedule_menu_attempts})")
         return None  # Wait for next cycle
 
-    def _set_schedule_date(self, elements: List[Dict]) -> Optional[Dict]:
+    def _set_schedule_date(self, elements: list[dict]) -> dict | None:
         """Set the schedule date"""
 
         if not self.schedule_date:
@@ -331,7 +331,7 @@ class ScheduleEmailHandler(BaseTaskHandler):
         self.state = 'set_time'
         return None
 
-    def _set_schedule_time(self, elements: List[Dict]) -> Optional[Dict]:
+    def _set_schedule_time(self, elements: list[dict]) -> dict | None:
         """Set the schedule time"""
 
         if not self.schedule_time:
@@ -368,7 +368,7 @@ class ScheduleEmailHandler(BaseTaskHandler):
         self.state = 'confirm'
         return None
 
-    def _confirm_schedule(self, elements: List[Dict]) -> Optional[Dict]:
+    def _confirm_schedule(self, elements: list[dict]) -> dict | None:
         """Confirm the scheduled send"""
 
         # Look for "Schedule send" confirmation button

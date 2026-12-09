@@ -5,6 +5,7 @@ All hardcoded values should be moved here for easy configuration
 
 import os
 from datetime import datetime
+
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -215,16 +216,14 @@ class Config:
         if Config.SUBMIT_TO_LEADERBOARD and not Config.AGI_API_KEY:
             errors.append("AGI_API_KEY not set but SUBMIT_TO_LEADERBOARD is true")
 
-        # Check model is valid
-        valid_models = list(Config.MODELS.values()) + ["custom"]
-        # Allow any model string for now
+        # Model is not validated: any model string is allowed for now
 
         # Check max_steps is reasonable
         if Config.MAX_STEPS < 1 or Config.MAX_STEPS > 100:
             errors.append(f"MAX_STEPS={Config.MAX_STEPS} is out of reasonable range (1-100)")
 
         if errors:
-            raise ValueError(f"Configuration errors:\n" + "\n".join(f"  - {e}" for e in errors))
+            raise ValueError("Configuration errors:\n" + "\n".join(f"  - {e}" for e in errors))
 
         return True
 

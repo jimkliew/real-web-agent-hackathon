@@ -3,7 +3,7 @@ Task 8 Handler: Clear emails from specific sender
 Deletes or moves to trash emails from a given sender
 """
 import logging
-from typing import Dict, List, Optional
+
 from .base_handler import BaseTaskHandler
 
 logger = logging.getLogger(__name__)
@@ -40,7 +40,7 @@ class ClearSpamHandler(BaseTaskHandler):
         return (is_bulk and has_sender) or \
                ('trash' in goal_lower and 'emails from' in goal_lower and not_single)
 
-    def execute(self, goal: str, elements: List[Dict], current_state: Dict) -> Optional[Dict]:
+    def execute(self, goal: str, elements: list[dict], current_state: dict) -> dict | None:
         """Execute delete workflow"""
 
         if not self.sender:
@@ -78,7 +78,7 @@ class ClearSpamHandler(BaseTaskHandler):
 
         self.log_action("PARSED", f"Sender: {self.sender}")
 
-    def _find_sender_emails(self, elements: List[Dict]) -> Optional[Dict]:
+    def _find_sender_emails(self, elements: list[dict]) -> dict | None:
         """Find all emails from the specified sender"""
 
         # Scan for emails from sender
@@ -118,7 +118,7 @@ class ClearSpamHandler(BaseTaskHandler):
         self.log_action("NOT_FOUND", f"No emails from {self.sender} and no search box")
         return None
 
-    def _wait_for_search_results(self, elements: List[Dict]) -> Optional[Dict]:
+    def _wait_for_search_results(self, elements: list[dict]) -> dict | None:
         """Wait for search results and then look for emails"""
 
         # After search, look for emails from sender
@@ -144,7 +144,7 @@ class ClearSpamHandler(BaseTaskHandler):
             'text': 'Enter'
         }
 
-    def _select_emails(self, elements: List[Dict]) -> Optional[Dict]:
+    def _select_emails(self, elements: list[dict]) -> dict | None:
         """Select emails to delete (click checkboxes)"""
 
         if not self.emails_to_delete:
@@ -192,7 +192,7 @@ class ClearSpamHandler(BaseTaskHandler):
             'element_id': first_email['id']
         }
 
-    def _delete_selected(self, elements: List[Dict]) -> Optional[Dict]:
+    def _delete_selected(self, elements: list[dict]) -> dict | None:
         """Delete the selected emails"""
 
         # Find delete/trash button
@@ -203,7 +203,7 @@ class ClearSpamHandler(BaseTaskHandler):
             delete_btn = self.find_button(elements, 'Move to trash')
 
         if delete_btn:
-            self.log_action("DELETING", f"Clicking delete button")
+            self.log_action("DELETING", "Clicking delete button")
             self.state = 'find_sender'  # Reset for next task
             return {
                 'type': 'click',

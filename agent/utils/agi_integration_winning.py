@@ -3,11 +3,10 @@ AGI Integration for Winning Web Agent (Opus 4.1 + Accessibility Tree)
 Uses the standalone winning_agent.py logic integrated with REAL harness
 """
 
-import os
 import json
-from typing import Dict, List, Tuple
-from playwright.sync_api import Page
+
 from anthropic import Anthropic
+from playwright.sync_api import Page
 
 
 class WinningAgentArgs:
@@ -36,7 +35,7 @@ class WinningAgent:
         self.client = Anthropic(api_key=args.anthropic_api_key)
         self.action_history = []
 
-    def get_action(self, obs: Dict) -> Tuple[str, Dict]:
+    def get_action(self, obs: dict) -> tuple[str, dict]:
         """
         Main entry point called by REAL harness
 
@@ -60,7 +59,7 @@ class WinningAgent:
 
         return action_str, action_dict
 
-    def _get_filtered_elements(self, page: Page) -> List[Dict]:
+    def _get_filtered_elements(self, page: Page) -> list[dict]:
         """Extract and filter interactive elements"""
         try:
             # Get accessibility snapshot
@@ -130,7 +129,7 @@ class WinningAgent:
             print(f"⚠️ Error in element extraction: {e}")
             return self._get_elements_from_dom(page)
 
-    def _get_elements_from_dom(self, page: Page) -> List[Dict]:
+    def _get_elements_from_dom(self, page: Page) -> list[dict]:
         """DOM fallback with smart filtering"""
         try:
             js_code = """
@@ -191,7 +190,7 @@ class WinningAgent:
             print(f"⚠️ DOM fallback failed: {e}")
             return []
 
-    def _call_llm(self, page: Page, goal: str, elements: List[Dict]) -> Dict:
+    def _call_llm(self, page: Page, goal: str, elements: list[dict]) -> dict:
         """Call Claude Opus 4.1 for next action"""
 
         url = page.url
@@ -261,7 +260,7 @@ class WinningAgent:
             print(f"❌ LLM call failed: {e}")
             return {"action": "done"}
 
-    def _format_action(self, decision: Dict) -> Tuple[str, Dict]:
+    def _format_action(self, decision: dict) -> tuple[str, dict]:
         """Convert decision to REAL harness format"""
 
         action_type = decision.get('action', 'done')

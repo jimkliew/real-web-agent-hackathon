@@ -4,7 +4,7 @@ Deletes a specific email identified by subject line
 """
 import logging
 import re
-from typing import Dict, List, Optional
+
 from .base_handler import BaseTaskHandler
 
 logger = logging.getLogger(__name__)
@@ -39,7 +39,7 @@ class DeleteEmailHandler(BaseTaskHandler):
 
         return is_delete and (has_subject or is_specific) and not_bulk
 
-    def execute(self, goal: str, elements: List[Dict], current_state: Dict) -> Optional[Dict]:
+    def execute(self, goal: str, elements: list[dict], current_state: dict) -> dict | None:
         """Execute delete email workflow"""
 
         if not self.target_subject:
@@ -86,7 +86,7 @@ class DeleteEmailHandler(BaseTaskHandler):
 
         self.log_action("PARSE_FAILED", f"Could not extract subject from: {goal}")
 
-    def _search_for_email(self, elements: List[Dict]) -> Optional[Dict]:
+    def _search_for_email(self, elements: list[dict]) -> dict | None:
         """Search for the email with target subject"""
 
         if not self.target_subject:
@@ -130,7 +130,7 @@ class DeleteEmailHandler(BaseTaskHandler):
         self.log_action("SCROLLING", "Looking for more emails")
         return {'type': 'scroll', 'direction': 'down', 'amount': 300}
 
-    def _select_email(self, elements: List[Dict]) -> Optional[Dict]:
+    def _select_email(self, elements: list[dict]) -> dict | None:
         """Select the found email"""
 
         if not self.found_email:
@@ -146,13 +146,13 @@ class DeleteEmailHandler(BaseTaskHandler):
             'element_id': self.found_email['id']
         }
 
-    def _delete_email(self, elements: List[Dict]) -> Optional[Dict]:
+    def _delete_email(self, elements: list[dict]) -> dict | None:
         """Delete the selected email"""
 
         # Strategy 1: Look for "Delete" button
         delete_btn = self.find_button(elements, 'Delete')
         if delete_btn:
-            self.log_action("DELETING", f"Clicking delete button")
+            self.log_action("DELETING", "Clicking delete button")
             self.state = 'search_email'  # Reset for next task
             return {
                 'type': 'click',
@@ -162,7 +162,7 @@ class DeleteEmailHandler(BaseTaskHandler):
         # Strategy 2: Look for "Move to trash" button
         trash_btn = self.find_button(elements, 'Move to trash')
         if trash_btn:
-            self.log_action("DELETING", f"Clicking trash button")
+            self.log_action("DELETING", "Clicking trash button")
             self.state = 'search_email'
             return {
                 'type': 'click',
