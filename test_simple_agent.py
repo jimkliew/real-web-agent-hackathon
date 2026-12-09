@@ -4,6 +4,7 @@ Quick test of SimpleWinningAgent integration
 """
 
 import os
+import sys
 
 from config import Config
 
@@ -72,4 +73,4 @@ def test_simple_agent():
 
 if __name__ == "__main__":
     success = test_simple_agent()
-    exit(0 if success else 1)
+    sys.exit(0 if success else 1)

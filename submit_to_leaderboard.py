@@ -116,7 +116,7 @@ def main():
     print("="*60)
 
     # Record the score
-    score = record_submission(
+    record_submission(
         results,
         run_name=run_name,
         notes=f"{Config.MODEL_NAME} - {Config.DEFAULT_TASK} tasks - Max steps: {Config.MAX_STEPS}"

@@ -257,7 +257,6 @@ class CustomAgent(Agent):
         """Called when agent session is complete"""
         if self.last_observation:
             success = self.last_observation.get('success', None)
-            reward = self.last_observation.get('reward', 0)
             time_taken = time.time() - self.session_start_time
 
             logger.info(f"Session complete - Success: {success}, Steps: {self.step_count}, Time: {time_taken:.1f}s")

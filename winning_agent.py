@@ -346,11 +346,11 @@ def execute_action(page: Page, action: dict, elements: list[dict]) -> tuple[bool
             try:
                 # Try by role
                 page.get_by_role(target_elem['role'], name=name).fill(value, timeout=5000)
-            except:
+            except Exception:
                 # Try by placeholder
                 try:
                     page.get_by_placeholder(name).fill(value, timeout=5000)
-                except:
+                except Exception:
                     # Try generic input
                     page.locator('input[type="text"], input[type="search"], textarea').first.fill(value, timeout=5000)
 
@@ -364,10 +364,10 @@ def execute_action(page: Page, action: dict, elements: list[dict]) -> tuple[bool
             # Click dropdown option
             try:
                 page.get_by_role('option', name=value).click(timeout=5000)
-            except:
+            except Exception:
                 try:
                     page.select_option(f'[aria-label="{name}"]', label=value, timeout=5000)
-                except:
+                except Exception:
                     return False, f"Could not select '{value}' in [{element_id}]"
 
             page.wait_for_load_state("networkidle", timeout=10000)

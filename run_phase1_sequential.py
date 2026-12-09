@@ -5,6 +5,7 @@ Runs one task at a time to avoid rate limit issues
 """
 
 import os
+import sys
 import time
 
 from config import Config
@@ -168,4 +169,4 @@ def main():
 
 if __name__ == "__main__":
     success, fail = main()
-    exit(0 if fail == 0 else 1)
+    sys.exit(0 if fail == 0 else 1)
